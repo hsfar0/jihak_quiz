@@ -1,32 +1,25 @@
 import React, { useState } from 'react';
 import './App.css';
 
-// 전체 정답 데이터
+// 오른쪽 표 정답 데이터 (상세 구분)
 const CORRECT_ANSWERS = {
-  // 왼쪽 표 정답
-  l_eon1: '현생 누대', l_era1: '신생대', l_age1: '66.0',
-  l_era2: '중생대', l_age2: '252.2',
-  l_era3: '고생대', l_age3: '541.0',
-  l_precambrian: '선캄브리아 시대', l_eon2: '원성 누대', l_age4: '2500',
-  l_age5: '4000',
-  l_eon3: '시성 누대', l_age6: '4600',
+  era1: '신생대', p1: '제4기', age1: '2.58',
+  p2: '네오기', age2: '23.0',
+  p3: '팔레오기', age3: '66.0',
 
-  // 오른쪽 표 정답
-  r_era1: '신생대', r_p1: '제4기', r_age1: '2.58',
-  r_p2: '네오기', r_age2: '23.0',
-  r_p3: '팔레오기', r_age3: '66.0',
-  r_era2: '중생대', r_p4: '백악기', r_age4: '145.0',
-  r_p5: '쥐라기', r_age5: '201.3',
-  r_p6: '트라이아스기', r_age6: '252.2',
-  r_era3: '고생대', r_p7: '페름기', r_age7: '298.9',
-  r_p8: '석탄기', r_age8: '358.9',
-  r_p9: '데본기', r_age9: '419.2',
-  r_p10: '실루리아기', r_age10: '443.8',
-  r_p11: '오르도비스기', r_age11: '485.4',
-  r_p12: '캄브리아기', r_age12: '541.0'
+  era2: '중생대', p4: '백악기', age4: '145.0',
+  p5: '쥐라기', age5: '201.3',
+  p6: '트라이아스기', age6: '252.2',
+
+  era3: '고생대', p7: '페름기', age7: '298.9',
+  p8: '석탄기', age8: '358.9',
+  p9: '데본기', age9: '419.2',
+  p10: '실루리아기', age10: '443.8',
+  p11: '오르도비스기', age11: '485.4',
+  p12: '캄브리아기', age12: '541.0'
 };
 
-// 띄어쓰기 차이 무시 함수 (예: '현생 누대' === '현생누대')
+// 띄어쓰기 차이 무시 함수
 const normalize = (val) => (val || '').toString().trim().replace(/\s+/g, '');
 
 function App() {
@@ -49,7 +42,6 @@ function App() {
     setInputs({});
   };
 
-  // 입력창 렌더링 (제출 후에도 input 구조를 유지하여 레이아웃 변형 방지)
   const renderCell = (id) => {
     const userValue = inputs[id] || '';
     const correctAnswer = CORRECT_ANSWERS[id];
@@ -80,49 +72,7 @@ function App() {
     <div className="quiz-container">
       <h2>지구과학 지질시대 암기 퀴즈</h2>
       
-      <div className="tables-wrapper">
-        {/* 왼쪽 표: 요약 구분 */}
-        <table>
-          <thead>
-            <tr>
-              <th colSpan="2">지질 시대</th>
-              <th rowSpan="2">절대 연대<br/>(백만 년 전)</th>
-            </tr>
-            <tr>
-              <th className="sub-header">누대</th>
-              <th className="sub-header">대</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td rowSpan="3">{renderCell('l_eon1')}</td>
-              <td>{renderCell('l_era1')}</td>
-              <td>{renderCell('l_age1')}</td>
-            </tr>
-            <tr>
-              <td>{renderCell('l_era2')}</td>
-              <td>{renderCell('l_age2')}</td>
-            </tr>
-            <tr>
-              <td>{renderCell('l_era3')}</td>
-              <td>{renderCell('l_age3')}</td>
-            </tr>
-            <tr>
-              <td rowSpan="3">{renderCell('l_precambrian')}</td>
-              <td rowSpan="2">{renderCell('l_eon2')}</td>
-              <td>{renderCell('l_age4')}</td>
-            </tr>
-            <tr>
-              <td>{renderCell('l_age5')}</td>
-            </tr>
-            <tr>
-              <td>{renderCell('l_eon3')}</td>
-              <td>{renderCell('l_age6')}</td>
-            </tr>
-          </tbody>
-        </table>
-
-        {/* 오른쪽 표: 상세 구분 */}
+      <div className="table-wrapper">
         <table>
           <thead>
             <tr>
@@ -137,57 +87,59 @@ function App() {
           <tbody>
             {/* 신생대 */}
             <tr>
-              <td rowSpan="3">{renderCell('r_era1')}</td>
-              <td>{renderCell('r_p1')}</td>
-              <td>{renderCell('r_age1')}</td>
+              <td rowSpan="3">{renderCell('era1')}</td>
+              <td>{renderCell('p1')}</td>
+              <td>{renderCell('age1')}</td>
             </tr>
             <tr>
-              <td>{renderCell('r_p2')}</td>
-              <td>{renderCell('r_age2')}</td>
+              <td>{renderCell('p2')}</td>
+              <td>{renderCell('age2')}</td>
             </tr>
             <tr>
-              <td>{renderCell('r_p3')}</td>
-              <td>{renderCell('r_age3')}</td>
+              <td>{renderCell('p3')}</td>
+              <td>{renderCell('age3')}</td>
             </tr>
+
             {/* 중생대 */}
             <tr>
-              <td rowSpan="3">{renderCell('r_era2')}</td>
-              <td>{renderCell('r_p4')}</td>
-              <td>{renderCell('r_age4')}</td>
+              <td rowSpan="3">{renderCell('era2')}</td>
+              <td>{renderCell('p4')}</td>
+              <td>{renderCell('age4')}</td>
             </tr>
             <tr>
-              <td>{renderCell('r_p5')}</td>
-              <td>{renderCell('r_age5')}</td>
+              <td>{renderCell('p5')}</td>
+              <td>{renderCell('age5')}</td>
             </tr>
             <tr>
-              <td>{renderCell('r_p6')}</td>
-              <td>{renderCell('r_age6')}</td>
+              <td>{renderCell('p6')}</td>
+              <td>{renderCell('age6')}</td>
             </tr>
+
             {/* 고생대 */}
             <tr>
-              <td rowSpan="6">{renderCell('r_era3')}</td>
-              <td>{renderCell('r_p7')}</td>
-              <td>{renderCell('r_age7')}</td>
+              <td rowSpan="6">{renderCell('era3')}</td>
+              <td>{renderCell('p7')}</td>
+              <td>{renderCell('age7')}</td>
             </tr>
             <tr>
-              <td>{renderCell('r_p8')}</td>
-              <td>{renderCell('r_age8')}</td>
+              <td>{renderCell('p8')}</td>
+              <td>{renderCell('age8')}</td>
             </tr>
             <tr>
-              <td>{renderCell('r_p9')}</td>
-              <td>{renderCell('r_age9')}</td>
+              <td>{renderCell('p9')}</td>
+              <td>{renderCell('age9')}</td>
             </tr>
             <tr>
-              <td>{renderCell('r_p10')}</td>
-              <td>{renderCell('r_age10')}</td>
+              <td>{renderCell('p10')}</td>
+              <td>{renderCell('age10')}</td>
             </tr>
             <tr>
-              <td>{renderCell('r_p11')}</td>
-              <td>{renderCell('r_age11')}</td>
+              <td>{renderCell('p11')}</td>
+              <td>{renderCell('age11')}</td>
             </tr>
             <tr>
-              <td>{renderCell('r_p12')}</td>
-              <td>{renderCell('r_age12')}</td>
+              <td>{renderCell('p12')}</td>
+              <td>{renderCell('age12')}</td>
             </tr>
           </tbody>
         </table>
