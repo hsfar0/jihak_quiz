@@ -1,122 +1,105 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import React, { useState } from 'react';
+import './App.css';
+
+// 정답 데이터
+const CORRECT_ANSWERS = {
+  era1: '신생대', age1: '66.0',
+  era2: '중생대', age2: '252.2',
+  era3: '고생대', age3: '541.0',
+  eon1: '원성 누대', age4: '2500',
+  eon2: '시성 누대', age5: '4000', age6: '4600'
+};
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [inputs, setInputs] = useState({});
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  // 입력값 변경 핸들러
+  const handleInputChange = (e, id) => {
+    setInputs({
+      ...inputs,
+      [id]: e.target.value
+    });
+  };
+
+  // 제출 버튼 핸들러
+  const handleSubmit = () => {
+    setIsSubmitted(true);
+  };
+
+  // 빈칸 렌더링 함수 (제출 전: 입력창 / 제출 후: 정답 및 색상 표시)
+  const renderCell = (id) => {
+    if (!isSubmitted) {
+      return (
+        <input 
+          type="text" 
+          value={inputs[id] || ''} 
+          onChange={(e) => handleInputChange(e, id)} 
+        />
+      );
+    } else {
+      const isCorrect = inputs[id]?.trim() === CORRECT_ANSWERS[id];
+      return (
+        <span className={isCorrect ? 'correct' : 'incorrect'}>
+          {CORRECT_ANSWERS[id]}
+        </span>
+      );
+    }
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <div className="quiz-container">
+      <h2>지구과학 지질시대 퀴즈</h2>
+      <table>
+        <thead>
+          <tr>
+            <th colSpan="3">지질 시대</th>
+            <th>절대 연대<br/>(백만 년 전)</th>
+          </tr>
+          <tr>
+            <th colSpan="2">누대</th>
+            <th>대</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowSpan="6">선캄브리아 시대</td>
+            <td rowSpan="3">현생<br/>누대</td>
+            <td>{renderCell('era1')}</td>
+            <td style={{borderBottom: 'none'}}>{renderCell('age1')}</td>
+          </tr>
+          <tr>
+            <td>{renderCell('era2')}</td>
+            <td style={{borderTop: 'none', borderBottom: 'none'}}>{renderCell('age2')}</td>
+          </tr>
+          <tr>
+            <td>{renderCell('era3')}</td>
+            <td style={{borderTop: 'none', borderBottom: 'none'}}>{renderCell('age3')}</td>
+          </tr>
+          <tr>
+            <td rowSpan="2">{renderCell('eon1')}</td>
+            <td rowSpan="2"></td>
+            <td style={{borderTop: 'none', borderBottom: 'none'}}>{renderCell('age4')}</td>
+          </tr>
+          <tr>
+            <td style={{borderTop: 'none', borderBottom: 'none'}}>{renderCell('age5')}</td>
+          </tr>
+          <tr>
+            <td>{renderCell('eon2')}</td>
+            <td></td>
+            <td style={{borderTop: 'none'}}>{renderCell('age6')}</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      {!isSubmitted ? (
+        <button onClick={handleSubmit}>제출</button>
+      ) : (
+        <button onClick={() => { setIsSubmitted(false); setInputs({}); }}>다시 풀기</button>
+      )}
+    </div>
+  );
 }
 
-export default App
+export default App;
